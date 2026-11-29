@@ -126,7 +126,7 @@
     },
     {
       "path": "references/来源依据/来源索引.md",
-      "sha256": "a9cc87a209a584f6243a77acd9892779ef1c86f8b7ea5acef1db95c620b9269a"
+      "sha256": "6a1ff47fb4d305590002dad7a61fbf064698f5db8eea9f304cee8c4b4b53c450"
     },
     {
       "path": "references/来源依据/构建信息.json",
@@ -178,7 +178,7 @@
     },
     {
       "path": "references/论文与交付/12_论文写作与可视化.md",
-      "sha256": "d4321a28aa0faf09eba087d2527b06678ab5abf701bfc09e20806f5c90a5ab4c"
+      "sha256": "4e56597afbc3b7c6d728c126d3897f5923bdbd0d7b26017c85603ab257f6a821"
     },
     {
       "path": "references/论文与交付/13_竞赛工作流与检查清单.md",
@@ -286,15 +286,15 @@
     },
     {
       "path": "前沿算法/MFTabPFN_多保真回归.md",
-      "sha256": "bfe7595cd7c66c5c3bf615a9703c579e6e89a63ad4c9def4067c7a0426f7b25d"
+      "sha256": "c25f8217d426b96f7f686d916c4263b6dc0eab05b4a14cfe324853c04ee94439"
     },
     {
       "path": "前沿算法/README.md",
-      "sha256": "21b95c9043682bf5531ea73137727c48ac0f0dbea3b50f3fa72ea9e89aba8aba"
+      "sha256": "5a9f02d5c5d847adfede983b6944ff96de733fdfae9d19cad554dd6e8694fee9"
     },
     {
       "path": "前沿算法/RankReg_排序与回归.md",
-      "sha256": "0533651e9e2bb1cf831236db995e6cbd1c4fdf6ec057aea749639c4435c0161a"
+      "sha256": "65536ce40b2d1a8bdd24383099e659374097abd8ff593fb4259464c5010e935c"
     },
     {
       "path": "前沿算法/catalog.json",
@@ -302,7 +302,7 @@
     },
     {
       "path": "前沿算法/评价目标反例/README.md",
-      "sha256": "630d5e783dfe417b7c4ea434b896c860768f5bda7de1b1dc91b8464e543ba071"
+      "sha256": "d8afae50e66829f50aafd1c771c2b6a3862ecdebb7b31d03d7f864fbad95f595"
     },
     {
       "path": "前沿算法/评价目标反例/figure-manifest.json",
@@ -338,7 +338,7 @@
     },
     {
       "path": "前沿算法/近期论文追踪.md",
-      "sha256": "f8c9b64bebc9e69baf594301e4139cef2c3e0f056ad22471bd46c5bd78df8ae3"
+      "sha256": "9004f4dd965393220f796506e7425d09ad63b34e5b1fbc39fe32f8d0485e2a70"
     }
   ],
   "sync": {

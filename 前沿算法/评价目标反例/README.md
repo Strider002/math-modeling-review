@@ -35,7 +35,12 @@ A的数值误差更小，却未选中真实值最大的对象。B在这里的筛
 
 英文图注：
 
-> **Numerical error and selection utility in a synthetic example.** (a) True values and two supplied prediction vectors for three objects; horizontal offsets separate symbols within each categorical object. (b) Mean squared error across all three objects. (c) The true value of the object selected by the largest predicted value. Vector A has lower error (0.24 versus approximately 0.6033), but selects a lower-value object (1 versus 2). Values are dimensionless; MSE has squared units. These are fixed, untrained vectors, so no sampling intervals are shown. This construction does not establish a performance advantage for a ranking-aware model.
+> **Prediction error and selection utility in a synthetic example.** (a) True values and two fixed, untrained prediction vectors for three objects; symbols are horizontally offset for readability. (b) Mean squared error over all objects (lower is better). (c) True value of the object selected by the largest prediction (higher is better). A has lower MSE, whereas B selects the higher-value object. Values are dimensionless; MSE uses squared units. No sampling intervals are shown. The example does not establish an advantage for a learning algorithm.
+
+读图顺序：a核对输入及预测排序，b判断数值误差，c判断所选对象的真实值；三者分别回答“给了什么、预测偏差多大、选择带来什么”。c的真实值用于事后评价，行动前可得信息见下方时点说明。图中未画误差门槛，不能从b/c直接推出满足新增约束的推荐。
+
+正文承接句：*Panels b and c favor different vectors, so the recommendation must state which objective and constraints apply.* 本句只概括本例；正文中的具体数值仍由结果表提供。压缩图注时保留面板定义、方向、合成身份和证据边界；没有抽样不补误差条，也不将“未显示区间”写成“没有不确定性”。本轮仅文字编辑，未重绘或新增视觉验收。
+
 
 这张图服务“评价指标怎样连接最终决定”的论证，不能用来证明真实模型胜负。a展示全部输入，不连接独立对象形成趋势；b和c各用独立零起点轴、标明方向和单位，不合并成总分或使用双轴。蓝色圆点/斜线条表示A，黑色方点/实心条表示B，真实值为空心菱形，灰度下仍有形状和纹理冗余。
 
@@ -77,3 +82,41 @@ A的数值误差更小，却未选中真实值最大的对象。B在这里的筛
 本例的2对1也不应直接写成“实际收益普遍提高100%”：它只有一个人为构造且以此零点定义的比较，不是现实改进幅度。润色检查先核对对象、单位、范围和条件，再核数字；数字不变并不保证结论保真。
 
 遮住正文后，用上述英文复述：选什么、依什么规则、谁在哪项指标占优、何时才偏向B、为什么还不能决定采用哪种算法。此为代理文字自审；独立读者反馈仍待执行。没有新增性能、模型实验或视觉验收。
+
+## 先达标，再比较收益（2026-11-08）
+
+沿用上面的固定输入与结果，仅添加一个**教学用假设**：数值预测的 MSE 必须不超过上限 τ，达标者再按所选对象的真实值比较。τ 与 MSE 同量纲；它应来自题目或预先声明的业务容忍度，不能看见测试结果后为偏爱的候选倒设。
+
+| 预先给定的上限 | 达标向量 | 本例的条件结论 |
+|---|---|---|
+| τ < 6/25 | 无 | 两者均不能满足要求，报告缺口 |
+| 6/25 ≤ τ < 181/300 | A | A 是两者中唯一达标者，即使 B 的筛选收益更高 |
+| τ ≥ 181/300 | A、B | 按本节声明的收益目标选择 B；不称其误差更小 |
+
+阈值的等号按精确分数处理，不能用四舍五入的 0.603333 代替 181/300 判定边界。该表只是既有合成输入上的确定性比较，不是新增模型训练、统计显著性或现实可行性证据。真实任务还须检验其他约束及训练外表现；没有候选达标时，应补数据、修方法或由决策者重新讨论要求，不能悄悄放宽门槛。
+
+英文条件结论示例（τ=0.5 是教学假设）：
+
+> With a pre-specified MSE limit of 0.5 in this constructed example, only vector A is admissible. Vector B selects a higher-value object but fails the prediction-error requirement. If neither vector met the limit, we would report that neither satisfies the stated requirements rather than recommend an inadmissible option.
+
+方法库使用顺序：写出硬要求 → 筛掉不达标候选 → 按目标比较 → 回答各问并说明失效条件。审查库检查：门槛来源是否在评价前固定、单位与等号是否一致、是否隐藏无可行候选、英文是否保留“仅在本例”的范围。数值未变不代表决策理由相同；原图仍展示未加门槛的两项指标，本节未改图或新增视觉验收。
+
+## 事后评价怎样连接行动前选择（2026-11-10）
+
+上节阈值表是**真值已给定的合成事后比较**。它能回答本例谁达标，不能直接成为未知新对象上的选模规则。尤其不能在最终测试集上先挑A或B，再把同一测试集的成绩当成未参与选择的效果证据。
+
+| 时点 | 可用信息与动作 | 禁止混用 |
+|---|---|---|
+| 设计评价前 | 固定任务目标、误差门槛来源、候选和并列规则 | 根据最终测试结果倒设门槛 |
+| 开发与选择 | 在开发/验证数据上比较候选并冻结选择规则；记录该数据已经参与选择 | 把参与选择的数据继续称为未见测试集 |
+| 新对象行动前 | 使用当时可得输入及已冻结规则产生预测、选择对象 | 以尚未知的真实收益、真实误差决定选谁 |
+| 结果揭示后 | 用真实值评价已冻结规则；报告误差、收益及失败 | 事后换成赢家却沿用原来的独立评价声明 |
+
+因此“B的所选真实值为2”是对本例结果的解释，不是行动前可以读取的特征。真实项目若改动方法或规则，应重新安排与数据依赖结构匹配的未参与选择评价；没有新证据时如实保留缺口。验证集达标也不保证每个未来对象达标，事前能核验的约束与只能事后估计的性能要求需分别说明。
+
+英文保真对照：
+
+- 不成立：*We choose B for new objects because its true selection value is higher.*
+- 可用于本例：*After the true values are revealed, B has higher selection utility in this constructed example. For new objects, the choice must follow a rule fixed using development data and information available before the decision; the resulting rule still requires evaluation on data not used to select it.*
+
+本次只修正信息时点与论证范围；固定向量、结果和图像均未改变。文字自审覆盖“未来真值选模、测试集择优、验证达标外推为逐对象保证”三种错误；没有新增训练、统计或视觉验收。
