@@ -1,22 +1,21 @@
 {
   "name": "math-modeling-review-website",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "prepare:docs": "node web-tools/prepare.mjs",
+    "prepare:docs": "python -B -X utf8 web-tools/prepare.py",
     "dev": "npm run prepare:docs && vitepress dev docs --host 127.0.0.1",
-    "build": "npm run prepare:docs && vitepress build docs && node web-tools/check-built.mjs",
+    "build": "npm run prepare:docs && vitepress build docs && python -B -X utf8 web-tools/check.py built",
     "preview": "vitepress preview docs --host 127.0.0.1",
-    "test": "node --test web-tools/*.test.mjs",
-    "check:release": "node web-tools/check-release.mjs",
+    "test": "python -B -X utf8 web-tools/test_publication.py",
+    "check:release": "python -B -X utf8 web-tools/check.py source",
     "test:skills": "python -B web-tools/test_skill_tools.py"
   },
   "devDependencies": {
-    "fflate": "0.8.3",
     "markdown-it-mathjax3": "4.3.2",
     "vitepress": "1.6.4",
     "vue": "3.5.43"

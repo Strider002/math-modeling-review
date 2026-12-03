@@ -6,6 +6,9 @@ docs/download.md
 docs/public/downloads/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.vitepress/theme/cards.generated.json
+docs/.vitepress/theme/figures.json
+__pycache__/
 .release/
 *.log
 .env

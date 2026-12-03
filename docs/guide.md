@@ -1,58 +1,23 @@
-# 如何使用这两个 Skill
+# 两套 Skill 怎么用
 
-## 选择适合当前任务的入口
+| 手头的任务 | 从哪里开始 |
+| --- | --- |
+| 有题面和数据，要拆题、选模型或设计验证 | [数学建模方法库](https://strider002.github.io/math-modeling-library/) |
+| 已有模型、代码或论文，要检查结论和结果 | [数学建模审查与论文图表](https://strider002.github.io/math-modeling-review/) |
+| 知道模型，正在安排正文或附录的图表 | [模型与论文图表速查](https://strider002.github.io/math-modeling-review/figures.html) |
 
-| 当前任务 | 选择 |
-|---|---|
-| 读题、审计数据、选模型、实现与验证 | `math-modeling-library` |
-| 已有方案或论文，需要检查问题和证据缺口 | `math-modeling-review` |
-| 知道所用模型，想确定正文与附录的图表 | `math-modeling-review` |
+## 安装 Skill
 
-两者可单独使用，不要求同时安装。科学验证仍是建模流程的一部分，不能因为有审查 Skill 就省略。
+从 [下载与安装](/download.html) 下载当前手册的 ZIP。解压后，将完整的 Skill 文件夹放进 Codex 项目的 `.agents/skills/`。在新对话中输入 `$math-modeling-library` 或 `$math-modeling-review`，并说明目前的任务、资料和希望得到的结果。两套 Skill 可以分别安装。
 
-## 安装独立下载包
+## 使用方法卡
 
-1. 打开相应 Skill 的“下载与使用”页面，下载 ZIP 并核对 SHA-256。
-2. 解压后保留完整的 Skill 目录，不要仅复制 `SKILL.md`。
-3. Codex 的项目级安装可放在 `.agents/skills/` 下，目录名保持 Skill 名称。已有同名 Skill 时先比较版本，不直接覆盖。
-4. 在对话中输入 `$math-modeling-library` 或 `$math-modeling-review` 并说明任务。其他工具的配置以其官方文档为准。
+打开 [方法卡目录](/methods.html)，按任务分类浏览或搜索方法名称。每张卡开头说明适用任务、输入与产出、实现要点、验证与边界。公式、执行步骤、术语与来源见卡片正文。
 
-位置及调用方式依据 [OpenAI 官方技能说明](https://learn.chatgpt.com/docs/build-skills)；具体客户端行为可能更新。
+## 什么时候查图表
 
-## 示例请求
+有模型输出后，先确定论文要支撑哪项主张。到审查手册查所需字段、坐标、单位和区间。绘图样式、代码和配套数据见 [数据分析方法与图表指南](https://strider002.github.io/data-chart-guide/)。
 
-建模：
+## 命令行工具
 
-```text
-$math-modeling-library
-请根据我提供的题面和数据说明，先拆解问题、识别数据风险，
-提出简单基线与验证方案。先分析，不运行训练代码。
-```
-
-审查：
-
-```text
-$math-modeling-review
-只读审查我提供的模型说明和结果表。
-按“阻断结论、可信度缺口、可选改进”列出问题，并说明依据。
-```
-
-图表规划：
-
-```text
-$math-modeling-review
-我使用回归和多目标优化。请按实际论文主张，列出候选图表、
-所需字段、适用条件、正文或附录位置；缺结果时明确指出，不编造曲线。
-```
-
-## 网站与 Skill 有什么区别
-
-网站用于阅读、导航、检索和下载，不会在网页上运行模型，也不提供 AI 在线问答。Skill 是提供给支持该格式的 Agent 的任务指导与资源，不是独立的模型训练软件。
-
-搜索默认仅搜索当前 Skill；切换另一 Skill 后可搜索其内容。两站顶部与侧栏的公共导航相同。
-
-PowerShell 工具要求 PowerShell 7。没有对应运行环境时可以阅读资源，但不能声称脚本已经执行。
-
-## 使用边界
-
-先检查当届赛事的 AI、匿名、格式和提交规定。文档中的规则快照不代替最新官方规则。重要公式与结论应由团队核对；本项目不承诺获奖或绝对正确。
+公开包包含 Python 核查工具。需要在 PowerShell 执行项目初始化、冻结或预检命令时，使用 PowerShell 7。各工具的输入和作用见包内说明。
